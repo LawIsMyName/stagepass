@@ -1,0 +1,555 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: StagePass
+meta:
+  id: wrk_139e353bfce54b1487e5d3ce01bf3e46
+  created: 1797605900099
+  modified: 1797605900099
+  description: ""
+collection:
+  - name: Initial requests
+    meta:
+      id: fld_2efc41882b034a6993da8d45cadc6556
+      created: 1797605925028
+      modified: 1797613309855
+      sortKey: -1797605925028
+      description: ""
+    children:
+      - url: "http://localhost:8080/api/artists "
+        name: GET all artist
+        meta:
+          id: req_f7bcd177354f47929de9637d0438d29e
+          created: 1797606563334
+          modified: 1797606594133
+          isPrivate: false
+          description: ""
+          sortKey: -1797606563334
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/artists/3
+        name: GET single artist
+        meta:
+          id: req_159c23cef51f495ebb99679427258e24
+          created: 1797606671005
+          modified: 1797606703603
+          isPrivate: false
+          description: ""
+          sortKey: -1797529680645
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/concerts
+        name: GET all concerts
+        meta:
+          id: req_dd664b31194b43ad851140e632135e51
+          created: 1797607620902
+          modified: 1797607659582
+          isPrivate: false
+          description: ""
+          sortKey: -1797491239300.5
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/venues
+        name: GET all venues
+        meta:
+          id: req_0f7de9fc5f7c4ceb859c8347252f9580
+          created: 1797607652842
+          modified: 1797607672408
+          isPrivate: false
+          description: ""
+          sortKey: -1797472018628.25
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: " http://localhost:8080/api/concerts/3"
+        name: GET concert id 3
+        meta:
+          id: req_5bce4cd2046742c691280b70a66a0963
+          created: 1797608882911
+          modified: 1797608940211
+          isPrivate: false
+          description: ""
+          sortKey: -1797462408292.125
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: BUG-01
+    meta:
+      id: fld_f07fe661385a4326b258f5e90be7d196
+      created: 1797607465959
+      modified: 1797607465959
+      sortKey: -1797607465959
+      description: ""
+    children:
+      - url: http://localhost:8080/api/artists
+        name: Create artist
+        meta:
+          id: req_1cdffea6f63242b9a0becff201ad90bf
+          created: 1797606737247
+          modified: 1797607468826
+          isPrivate: false
+          description: ""
+          sortKey: -1797607468768
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "kanye",
+            	"genre": "HipHop",
+            	"bio": "Creater of The College Dropout"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/artists
+        name: Create artist (Fixed)
+        meta:
+          id: req_2ceac253541e4b54a65e040ee446cb53
+          created: 1797607553775
+          modified: 1797607553775
+          isPrivate: false
+          description: ""
+          sortKey: -1797607016051
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "kanye",
+            	"genre": "HipHop",
+            	"bio": "Creater of The College Dropout"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/concerts
+        name: Create concert (Fixed)
+        meta:
+          id: req_5740b6432327426aa0eb3797c9bcbb20
+          created: 1797607594375
+          modified: 1797608577974
+          isPrivate: false
+          description: ""
+          sortKey: -1797606789692.5
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+             "name": "Test Concert",
+                "artist": {
+                    "id": 1
+                },
+                "venue": {
+                    "id": 1
+                },
+                "date": "2027-06-15",
+                "ticketPrice": 50.00,
+                "availableSeats": 100
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/venues
+        name: Create venue (Fixed)
+        meta:
+          id: req_11b5a74de6ba4bf8ada54797421a5b15
+          created: 1797608505641
+          modified: 1797608539783
+          isPrivate: false
+          description: ""
+          sortKey: -1797606902871.75
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name": "Test Arena",
+                "city": "Chicago",
+                "address": "123 Test Street",
+                "capacity": 5000
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/bookings
+        name: Create booking (Fixed)
+        meta:
+          id: req_063b3f38ede24c6095f63baa7e62d8de
+          created: 1797608603148
+          modified: 1797608637368
+          isPrivate: false
+          description: ""
+          sortKey: -1797606676513.25
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "customerName": "Test Student",
+                "customerEmail": "test@example.com",
+                "concert": {
+                    "id": 3
+                },
+                "numberOfTickets": 2
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: BUG-02
+    meta:
+      id: fld_d1b05621bdec46a8ad513b9c69c8f0e0
+      created: 1797610276714
+      modified: 1797610276714
+      sortKey: -1797610276714
+      description: ""
+    children:
+      - url: http://localhost:8080/api/bookings
+        name: Book Two Tickets
+        meta:
+          id: req_69f792d07247472e811823ec36efe1dd
+          created: 1797612619013
+          modified: 1797612667248
+          isPrivate: false
+          description: ""
+          sortKey: -1797612619013
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "customerName": "Seat Test Student",
+                "customerEmail": "seattest@example.com",
+                "concert": { "id": 3 },
+                "numberOfTickets": 2
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: " http://localhost:8080/api/concerts/3"
+        name: Updated Available Seats
+        meta:
+          id: req_9b61933b6fac4dc986eb7aa879b41ec2
+          created: 1797612770579
+          modified: 1797612819191
+          isPrivate: false
+          description: ""
+          sortKey: -1797612246236
+        method: GET
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "customerName": "Seat Test Student",
+                "customerEmail": "seattest@example.com",
+                "concert": { "id": 3 },
+                "numberOfTickets": 2
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: BUG-03
+    meta:
+      id: fld_41a2729c886a4116ab4ae117f5c1dd0f
+      created: 1797610288705
+      modified: 1797610288705
+      sortKey: -1797610288705
+      description: ""
+    children:
+      - url: http://localhost:8080/api/bookings
+        name: Calculate Five Ticket Total
+        meta:
+          id: req_55dcba95284945348e708d4eee56d711
+          created: 1797613083114
+          modified: 1797613152087
+          isPrivate: false
+          description: ""
+          sortKey: -1797613083114
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "customerName": "Price Test Student",
+                "customerEmail": "pricetest@example.com",
+                "concert": { "id": 3 },
+                "numberOfTickets": 5
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/bookings
+        name: New Request
+        meta:
+          id: req_98ad8d5fb80946b591c5cff85de47591
+          created: 1797613176082
+          modified: 1797613241610
+          isPrivate: false
+          description: ""
+          sortKey: -1797613176082
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "customerName": "Price Test Student",
+                "customerEmail": "pricetest@example.com",
+                "concert": { "id": 3 },
+                "numberOfTickets": 3
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: BUG-04
+    meta:
+      id: fld_e2f7c6acc8e14db4a83a1581f180049b
+      created: 1797610300342
+      modified: 1797610300342
+      sortKey: -1797610300342
+      description: ""
+    children:
+      - url: http://localhost:8080/api/bookings
+        name: GET Calculated total price
+        meta:
+          id: req_17a0d316e73f4f10842e33f22a87cdff
+          created: 1797610169287
+          modified: 1797610309384
+          isPrivate: false
+          description: ""
+          sortKey: -1797610309279
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "customerName": "Test Student",
+                "customerEmail": "test@example.com",
+                "concert": { "id": 3 },
+                "numberOfTickets": 3
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/bookings
+        name: GET Calculated total price (fixed)
+        meta:
+          id: req_5b90168db70843cf8ab0a65c3768a62f
+          created: 1797610534892
+          modified: 1797610534892
+          isPrivate: false
+          description: ""
+          sortKey: -1797608889023.5
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "customerName": "Test Student",
+                "customerEmail": "test@example.com",
+                "concert": { "id": 3 },
+                "numberOfTickets": 3
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: BUG-05
+    meta:
+      id: fld_f31a72188e034312b4640292586e1c63
+      created: 1797611865509
+      modified: 1797611865509
+      sortKey: -1797611865509
+      description: ""
+    children:
+      - url: http://localhost:8080/api/bookings/concert/3
+        name: Concert 3 Bookings
+        meta:
+          id: req_16193ed28a484acb80c32358925cdbf2
+          created: 1797611873459
+          modified: 1797612464110
+          isPrivate: false
+          description: ""
+          sortKey: -1797611873459
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/bookings/concert/4
+        name: Concert 4 Bookings (fixed)
+        meta:
+          id: req_507e87f678f14e8c8cafebd28bebe4c2
+          created: 1797611895630
+          modified: 1797612440570
+          isPrivate: false
+          description: ""
+          sortKey: -1797611091369
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/bookings/concert/3
+        name: Concert 4 Bookings
+        meta:
+          id: req_c7afabaf371b46cc8505f5c6605252b5
+          created: 1797612300961
+          modified: 1797612477789
+          isPrivate: false
+          description: ""
+          sortKey: -1797611482414
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/bookings/concert/3
+        name: Concert 3 Bookings (fixed)
+        meta:
+          id: req_60486a77f0174bdba7a8790f3d2f4777
+          created: 1797612306725
+          modified: 1797612411659
+          isPrivate: false
+          description: ""
+          sortKey: -1797611286891.5
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true

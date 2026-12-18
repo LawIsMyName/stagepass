@@ -1,30 +1,42 @@
 type: collection.insomnia.rest/5.0
 schema_version: "5.1"
-name: StagePass
+name: StagePass Tests
 meta:
-  id: wrk_139e353bfce54b1487e5d3ce01bf3e46
-  created: 1797605900099
-  modified: 1797605900099
-  description: ""
+  id: wrk_6bda54f877b649a0876d1fb741ceca0f
+  created: 1797622409161
+  modified: 1797622409161
+  description: Fix the bug first, then run its folder to check your fix. Restart
+    the app after every code change.
 collection:
-  - name: Initial requests
+  - name: "BUG-05: Concert Filter Returns All Bookings"
     meta:
-      id: fld_2efc41882b034a6993da8d45cadc6556
-      created: 1797605925028
-      modified: 1797613309855
-      sortKey: -1797605925028
+      id: fld_63d4f8bafbd7460bbba4cebc97aa3f68
+      created: 1797500000000
+      modified: 1797622681998
+      sortKey: -500
       description: ""
     children:
-      - url: "http://localhost:8080/api/artists "
-        name: GET all artist
+      - url: "{{baseUrl}}/api/bookings/concert/3"
+        name: 5.1 GET the bookings for concert 3
         meta:
-          id: req_f7bcd177354f47929de9637d0438d29e
-          created: 1797606563334
-          modified: 1797606594133
+          id: req_3555e63293f4442da8d03ead0c53427a
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797606563334
+          sortKey: -1000
         method: GET
+        scripts:
+          afterResponse: |-
+            insomnia.test("There is at least one booking", function() {
+                insomnia.expect(insomnia.response.json().length).to.be.above(0);
+            });
+
+            insomnia.test("Every booking is for concert 3", function() {
+                insomnia.response.json().forEach(function(booking) {
+                    insomnia.expect(booking.concert.id).to.equal(3);
+                });
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -33,16 +45,27 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/artists/3
-        name: GET single artist
+      - url: "{{baseUrl}}/api/bookings/concert/4"
+        name: 5.2 GET the bookings for concert 4
         meta:
-          id: req_159c23cef51f495ebb99679427258e24
-          created: 1797606671005
-          modified: 1797606703603
+          id: req_cdfec5578a2849649df2fa9937c51be9
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797529680645
+          sortKey: -999
         method: GET
+        scripts:
+          afterResponse: |-
+            insomnia.test("There is at least one booking", function() {
+                insomnia.expect(insomnia.response.json().length).to.be.above(0);
+            });
+
+            insomnia.test("Every booking is for concert 4", function() {
+                insomnia.response.json().forEach(function(booking) {
+                    insomnia.expect(booking.concert.id).to.equal(4);
+                });
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -51,89 +74,44 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/concerts
-        name: GET all concerts
-        meta:
-          id: req_dd664b31194b43ad851140e632135e51
-          created: 1797607620902
-          modified: 1797607659582
-          isPrivate: false
-          description: ""
-          sortKey: -1797491239300.5
-        method: GET
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: http://localhost:8080/api/venues
-        name: GET all venues
-        meta:
-          id: req_0f7de9fc5f7c4ceb859c8347252f9580
-          created: 1797607652842
-          modified: 1797607672408
-          isPrivate: false
-          description: ""
-          sortKey: -1797472018628.25
-        method: GET
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: " http://localhost:8080/api/concerts/3"
-        name: GET concert id 3
-        meta:
-          id: req_5bce4cd2046742c691280b70a66a0963
-          created: 1797608882911
-          modified: 1797608940211
-          isPrivate: false
-          description: ""
-          sortKey: -1797462408292.125
-        method: GET
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-  - name: BUG-01
+  - name: "BUG-01: Wrong HTTP Status on Create"
     meta:
-      id: fld_f07fe661385a4326b258f5e90be7d196
-      created: 1797607465959
-      modified: 1797607465959
-      sortKey: -1797607465959
+      id: fld_bc7b578ad4db4b5fb38e552191862d84
+      created: 1797500000000
+      modified: 1797622534042
+      sortKey: -900
       description: ""
     children:
-      - url: http://localhost:8080/api/artists
-        name: Create artist
+      - url: "{{baseUrl}}/api/concerts"
+        name: 1.4 POST a new concert
         meta:
-          id: req_1cdffea6f63242b9a0becff201ad90bf
-          created: 1797606737247
-          modified: 1797607468826
+          id: req_00b5b4999376480b95a942a1f5a6a012
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797607468768
+          sortKey: -997
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-            	"name": "kanye",
-            	"genre": "HipHop",
-            	"bio": "Creater of The College Dropout"
+              "title": "Test Concert",
+              "date": "2028-05-20",
+              "artist": { "id": 1 },
+              "venue": { "id": 1 },
+              "totalSeats": 500,
+              "availableSeats": 500,
+              "ticketPrice": 50.00
             }
         headers:
           - name: Content-Type
             value: application/json
+        scripts:
+          afterResponse: |-
+            insomnia.test("Status is 201 Created", function() {
+                insomnia.expect(insomnia.response.code).to.equal(201);
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -142,27 +120,32 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/artists
-        name: Create artist (Fixed)
+      - url: "{{baseUrl}}/api/artists"
+        name: 1.2 POST a new artist
         meta:
-          id: req_2ceac253541e4b54a65e040ee446cb53
-          created: 1797607553775
-          modified: 1797607553775
+          id: req_19d1abd7ccf54da48c5d3c1eb581e701
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797607016051
+          sortKey: -999
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-            	"name": "kanye",
-            	"genre": "HipHop",
-            	"bio": "Creater of The College Dropout"
+              "name": "Test Artist",
+              "genre": "Rock",
+              "bio": "Made by the StagePass tests"
             }
         headers:
           - name: Content-Type
             value: application/json
+        scripts:
+          afterResponse: |-
+            insomnia.test("Status is 201 Created", function() {
+                insomnia.expect(insomnia.response.code).to.equal(201);
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -171,96 +154,33 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/concerts
-        name: Create concert (Fixed)
+      - url: "{{baseUrl}}/api/bookings"
+        name: 1.1 POST a new booking
         meta:
-          id: req_5740b6432327426aa0eb3797c9bcbb20
-          created: 1797607594375
-          modified: 1797608577974
+          id: req_8efefcb72d3849dd9400d10b7aa4940a
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797606789692.5
-        method: POST
-        body:
-          mimeType: application/json
-          text: |-
-            {
-             "name": "Test Concert",
-                "artist": {
-                    "id": 1
-                },
-                "venue": {
-                    "id": 1
-                },
-                "date": "2027-06-15",
-                "ticketPrice": 50.00,
-                "availableSeats": 100
-            }
-        headers:
-          - name: Content-Type
-            value: application/json
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: http://localhost:8080/api/venues
-        name: Create venue (Fixed)
-        meta:
-          id: req_11b5a74de6ba4bf8ada54797421a5b15
-          created: 1797608505641
-          modified: 1797608539783
-          isPrivate: false
-          description: ""
-          sortKey: -1797606902871.75
-        method: POST
-        body:
-          mimeType: application/json
-          text: |-
-            {
-            	"name": "Test Arena",
-                "city": "Chicago",
-                "address": "123 Test Street",
-                "capacity": 5000
-            }
-        headers:
-          - name: Content-Type
-            value: application/json
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: http://localhost:8080/api/bookings
-        name: Create booking (Fixed)
-        meta:
-          id: req_063b3f38ede24c6095f63baa7e62d8de
-          created: 1797608603148
-          modified: 1797608637368
-          isPrivate: false
-          description: ""
-          sortKey: -1797606676513.25
+          sortKey: -1000
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
               "customerName": "Test Student",
-                "customerEmail": "test@example.com",
-                "concert": {
-                    "id": 3
-                },
-                "numberOfTickets": 2
+              "customerEmail": "test@example.com",
+              "concert": { "id": 6 },
+              "numberOfTickets": 1
             }
         headers:
           - name: Content-Type
             value: application/json
+        scripts:
+          afterResponse: |-
+            insomnia.test("Status is 201 Created", function() {
+                insomnia.expect(insomnia.response.code).to.equal(201);
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -269,36 +189,102 @@ collection:
             send: true
             store: true
           rebuildPath: true
-  - name: BUG-02
+      - url: "{{baseUrl}}/api/venues"
+        name: 1.3 POST a new venue
+        meta:
+          id: req_c791ad2cdf4542d6ac3290723ee33778
+          created: 1797500000000
+          modified: 1797500000000
+          isPrivate: false
+          description: ""
+          sortKey: -998
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Venue",
+              "city": "Amsterdam",
+              "capacity": 500
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: |-
+            insomnia.test("Status is 201 Created", function() {
+                insomnia.expect(insomnia.response.code).to.equal(201);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "BUG-02: Available Seats Not Decremented"
     meta:
-      id: fld_d1b05621bdec46a8ad513b9c69c8f0e0
-      created: 1797610276714
-      modified: 1797610276714
-      sortKey: -1797610276714
+      id: fld_cfe1101eadaf470884548524c62c7ddd
+      created: 1797500000000
+      modified: 1797622616525
+      sortKey: -800
       description: ""
     children:
-      - url: http://localhost:8080/api/bookings
-        name: Book Two Tickets
+      - url: "{{baseUrl}}/api/concerts/3"
+        name: 2.3 GET concert 3 after booking
         meta:
-          id: req_69f792d07247472e811823ec36efe1dd
-          created: 1797612619013
-          modified: 1797612667248
+          id: req_2f750f3fc3e6453f85ff4ea4654cd66a
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797612619013
+          sortKey: -998
+        method: GET
+        scripts:
+          afterResponse: >-
+            const seatsBefore = Number(insomnia.environment.get("seatsBefore"));
+
+
+            insomnia.test("There are 2 fewer available seats than before",
+            function() {
+                insomnia.expect(insomnia.response.json().availableSeats).to.equal(seatsBefore - 2);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/api/bookings"
+        name: 2.2 POST a booking for 2 tickets
+        meta:
+          id: req_78236ba7cb614f26a8f6fc1fd166d2df
+          created: 1797500000000
+          modified: 1797500000000
+          isPrivate: false
+          description: ""
+          sortKey: -999
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-                "customerName": "Seat Test Student",
-                "customerEmail": "seattest@example.com",
-                "concert": { "id": 3 },
-                "numberOfTickets": 2
+              "customerName": "Test Student",
+              "customerEmail": "test@example.com",
+              "concert": { "id": 3 },
+              "numberOfTickets": 2
             }
         headers:
           - name: Content-Type
             value: application/json
+        scripts:
+          afterResponse: |-
+            insomnia.test("The booking was saved", function() {
+                insomnia.expect(insomnia.response.json().id).to.be.above(0);
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -307,28 +293,27 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: " http://localhost:8080/api/concerts/3"
-        name: Updated Available Seats
+      - url: "{{baseUrl}}/api/concerts/3"
+        name: 2.1 GET concert 3 before booking
         meta:
-          id: req_9b61933b6fac4dc986eb7aa879b41ec2
-          created: 1797612770579
-          modified: 1797612819191
+          id: req_e69c1166143d40809d910b29c7ed50d2
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797612246236
+          sortKey: -1000
         method: GET
-        body:
-          mimeType: application/json
-          text: |-
-            {
-                "customerName": "Seat Test Student",
-                "customerEmail": "seattest@example.com",
-                "concert": { "id": 3 },
-                "numberOfTickets": 2
-            }
-        headers:
-          - name: Content-Type
-            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("Status is 200 OK", function() {
+                insomnia.expect(insomnia.response.code).to.equal(200);
+            });
+
+
+            // Save it for a later request in this folder
+
+            insomnia.environment.set("seatsBefore",
+            insomnia.response.json().availableSeats);
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -337,36 +322,41 @@ collection:
             send: true
             store: true
           rebuildPath: true
-  - name: BUG-03
+  - name: "BUG-04: Total Price Not Computed"
     meta:
-      id: fld_41a2729c886a4116ab4ae117f5c1dd0f
-      created: 1797610288705
-      modified: 1797610288705
-      sortKey: -1797610288705
+      id: fld_e5cf5336c6b64461a04b4dcf93751bb8
+      created: 1797500000000
+      modified: 1797622669664
+      sortKey: -600
       description: ""
     children:
-      - url: http://localhost:8080/api/bookings
-        name: Calculate Five Ticket Total
+      - url: "{{baseUrl}}/api/bookings"
+        name: 4.2 POST 2 tickets for concert 6
         meta:
-          id: req_55dcba95284945348e708d4eee56d711
-          created: 1797613083114
-          modified: 1797613152087
+          id: req_1484bf00a6b64a348044ad862fce8fd5
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797613083114
+          sortKey: -999
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-                "customerName": "Price Test Student",
-                "customerEmail": "pricetest@example.com",
-                "concert": { "id": 3 },
-                "numberOfTickets": 5
+              "customerName": "Test Student",
+              "customerEmail": "test@example.com",
+              "concert": { "id": 6 },
+              "numberOfTickets": 2
             }
         headers:
           - name: Content-Type
             value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("totalPrice is 90.00 (2 x 45.00)", function() {
+                insomnia.expect(Number(insomnia.response.json().totalPrice)).to.equal(90);
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -375,28 +365,33 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/bookings
-        name: New Request
+      - url: "{{baseUrl}}/api/bookings"
+        name: 4.1 POST 3 tickets for concert 3
         meta:
-          id: req_98ad8d5fb80946b591c5cff85de47591
-          created: 1797613176082
-          modified: 1797613241610
+          id: req_534f19909e70465b87c3a627275f7765
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797613176082
+          sortKey: -1000
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-                "customerName": "Price Test Student",
-                "customerEmail": "pricetest@example.com",
-                "concert": { "id": 3 },
-                "numberOfTickets": 3
+              "customerName": "Test Student",
+              "customerEmail": "test@example.com",
+              "concert": { "id": 3 },
+              "numberOfTickets": 3
             }
         headers:
           - name: Content-Type
             value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("totalPrice is 195.00 (3 x 65.00)", function() {
+                insomnia.expect(Number(insomnia.response.json().totalPrice)).to.equal(195);
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -405,36 +400,73 @@ collection:
             send: true
             store: true
           rebuildPath: true
-  - name: BUG-04
+  - name: "BUG-03: Delete Returns Wrong Status"
     meta:
-      id: fld_e2f7c6acc8e14db4a83a1581f180049b
-      created: 1797610300342
-      modified: 1797610300342
-      sortKey: -1797610300342
+      id: fld_ebe871b93779464f898f90686bcf334f
+      created: 1797500000000
+      modified: 1797622634760
+      sortKey: -700
       description: ""
     children:
-      - url: http://localhost:8080/api/bookings
-        name: GET Calculated total price
+      - url: "{{baseUrl}}/api/artists/{{testArtistId}}"
+        name: 3.4 DELETE that artist
         meta:
-          id: req_17a0d316e73f4f10842e33f22a87cdff
-          created: 1797610169287
-          modified: 1797610309384
+          id: req_0ec878543dbc4ab9b5372f05214c09f2
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797610309279
+          sortKey: -997
+        method: DELETE
+        scripts:
+          afterResponse: |-
+            insomnia.test("Status is 204 No Content", function() {
+                insomnia.expect(insomnia.response.code).to.equal(204);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/api/concerts"
+        name: 3.7 POST a concert to delete
+        meta:
+          id: req_22dcc6a1abff40b5a7b2c37e8de828a2
+          created: 1797500000000
+          modified: 1797500000000
+          isPrivate: false
+          description: ""
+          sortKey: -994
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-                "customerName": "Test Student",
-                "customerEmail": "test@example.com",
-                "concert": { "id": 3 },
-                "numberOfTickets": 3
+              "title": "Test Concert",
+              "date": "2028-05-20",
+              "artist": { "id": 1 },
+              "venue": { "id": 1 },
+              "totalSeats": 500,
+              "availableSeats": 500,
+              "ticketPrice": 50.00
             }
         headers:
           - name: Content-Type
             value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("The concert was saved", function() {
+                insomnia.expect(insomnia.response.json().id).to.be.above(0);
+            });
+
+
+            // Save it for a later request in this folder
+
+            insomnia.environment.set("testConcertId",
+            insomnia.response.json().id);
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -443,28 +475,62 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/bookings
-        name: GET Calculated total price (fixed)
+      - url: "{{baseUrl}}/api/venues/{{testVenueId}}"
+        name: 3.6 DELETE that venue
         meta:
-          id: req_5b90168db70843cf8ab0a65c3768a62f
-          created: 1797610534892
-          modified: 1797610534892
+          id: req_299f01f9525c4f628a85842066986830
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797608889023.5
+          sortKey: -995
+        method: DELETE
+        scripts:
+          afterResponse: |-
+            insomnia.test("Status is 204 No Content", function() {
+                insomnia.expect(insomnia.response.code).to.equal(204);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{baseUrl}}/api/bookings"
+        name: 3.1 POST a booking to delete
+        meta:
+          id: req_41480f61d26f454fa7d81555e89c5e99
+          created: 1797500000000
+          modified: 1797500000000
+          isPrivate: false
+          description: ""
+          sortKey: -1000
         method: POST
         body:
           mimeType: application/json
           text: |-
             {
-                "customerName": "Test Student",
-                "customerEmail": "test@example.com",
-                "concert": { "id": 3 },
-                "numberOfTickets": 3
+              "customerName": "Test Student",
+              "customerEmail": "test@example.com",
+              "concert": { "id": 6 },
+              "numberOfTickets": 1
             }
         headers:
           - name: Content-Type
             value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("The booking was saved", function() {
+                insomnia.expect(insomnia.response.json().id).to.be.above(0);
+            });
+
+
+            // Save it for a later request in this folder
+
+            insomnia.environment.set("testBookingId",
+            insomnia.response.json().id);
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -473,24 +539,38 @@ collection:
             send: true
             store: true
           rebuildPath: true
-  - name: BUG-05
-    meta:
-      id: fld_f31a72188e034312b4640292586e1c63
-      created: 1797611865509
-      modified: 1797611865509
-      sortKey: -1797611865509
-      description: ""
-    children:
-      - url: http://localhost:8080/api/bookings/concert/3
-        name: Concert 3 Bookings
+      - url: "{{baseUrl}}/api/artists"
+        name: 3.3 POST an artist to delete
         meta:
-          id: req_16193ed28a484acb80c32358925cdbf2
-          created: 1797611873459
-          modified: 1797612464110
+          id: req_59a50a0aedcc4cb6b9480b1b7d3f35ba
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797611873459
-        method: GET
+          sortKey: -998
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Artist",
+              "genre": "Rock",
+              "bio": "Made by the StagePass tests"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("The artist was saved", function() {
+                insomnia.expect(insomnia.response.json().id).to.be.above(0);
+            });
+
+
+            // Save it for a later request in this folder
+
+            insomnia.environment.set("testArtistId",
+            insomnia.response.json().id);
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -499,16 +579,38 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/bookings/concert/4
-        name: Concert 4 Bookings (fixed)
+      - url: "{{baseUrl}}/api/venues"
+        name: 3.5 POST a venue to delete
         meta:
-          id: req_507e87f678f14e8c8cafebd28bebe4c2
-          created: 1797611895630
-          modified: 1797612440570
+          id: req_5bda3b59956d4634b7d7f81740756b6d
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797611091369
-        method: GET
+          sortKey: -996
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Venue",
+              "city": "Amsterdam",
+              "capacity": 500
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("The venue was saved", function() {
+                insomnia.expect(insomnia.response.json().id).to.be.above(0);
+            });
+
+
+            // Save it for a later request in this folder
+
+            insomnia.environment.set("testVenueId",
+            insomnia.response.json().id);
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -517,16 +619,21 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/bookings/concert/3
-        name: Concert 4 Bookings
+      - url: "{{baseUrl}}/api/concerts/{{testConcertId}}"
+        name: 3.8 DELETE that concert
         meta:
-          id: req_c7afabaf371b46cc8505f5c6605252b5
-          created: 1797612300961
-          modified: 1797612477789
+          id: req_72ccd9abe2d347bba2eee28c5cdecd2c
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797611482414
-        method: GET
+          sortKey: -993
+        method: DELETE
+        scripts:
+          afterResponse: |-
+            insomnia.test("Status is 204 No Content", function() {
+                insomnia.expect(insomnia.response.code).to.equal(204);
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -535,16 +642,21 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8080/api/bookings/concert/3
-        name: Concert 3 Bookings (fixed)
+      - url: "{{baseUrl}}/api/bookings/{{testBookingId}}"
+        name: 3.2 DELETE that booking
         meta:
-          id: req_60486a77f0174bdba7a8790f3d2f4777
-          created: 1797612306725
-          modified: 1797612411659
+          id: req_ae8dbcdbb72e42e5bfa341c18ae7ee1b
+          created: 1797500000000
+          modified: 1797500000000
           isPrivate: false
           description: ""
-          sortKey: -1797611286891.5
-        method: GET
+          sortKey: -999
+        method: DELETE
+        scripts:
+          afterResponse: |-
+            insomnia.test("Status is 204 No Content", function() {
+                insomnia.expect(insomnia.response.code).to.equal(204);
+            });
         settings:
           renderRequestBody: true
           encodeUrl: true
